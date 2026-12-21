@@ -103,6 +103,8 @@ make monitor                              # シリアルモニタのみ
 | [examples/05_scroll_text](examples/05_scroll_text/main.go) | [tinyfont](https://github.com/tinygo-org/tinyfont) を使って文字列をスクロール表示する |
 | [examples/06_ble_color](examples/06_ble_color/README.md) | Bluetooth LE で Chrome と接続し、ブラウザから LED の色と輝度を変更する（TinyGo 0.42 以降） |
 | [examples/07_music_ripple](examples/07_music_ripple/README.md) | ブラウザで再生した YouTube の音に合わせて、ビートで四角い波紋、音の出だしで星を光らせる。ビート検出は学習済みモデル Beat This!（TinyGo 0.42 以降） |
+| [examples/08_twinkle](examples/08_twinkle/main.go) | ランダムな位置にランダムな色の光がふわっと灯っては消える。輝度は低め |
+| [examples/09_gaming](examples/09_gaming/main.go) | ゲーミング PC 風の虹色イルミネーション。ウェーブ、波紋、外周チェイス、ブリージングを順に切り替える |
 
 最初に `01_color_check` を書き込んで、LED の色の順序と表示の向きを確認してください。
 
