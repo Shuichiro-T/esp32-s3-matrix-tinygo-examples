@@ -5,7 +5,7 @@ PORT    ?=
 EXAMPLES := $(notdir $(wildcard examples/*))
 PORT_FLAG := $(if $(PORT),-port $(PORT),)
 
-.PHONY: build flash monitor build-all serve model clean
+.PHONY: build flash monitor build-all serve model docker-serve clean
 
 ## make build EXAMPLE=02_rainbow
 build:
@@ -39,6 +39,12 @@ serve:
 MODEL ?= small0
 model:
 	sh examples/07_music_ripple/tools/fetch_model.sh $(MODEL)
+
+## 07_music_ripple のページを Docker で http://localhost:8080 に配信する
+## モデルの用意は make serve と同じくホストで行う（初回のみ）
+docker-serve:
+	sh examples/07_music_ripple/tools/fetch_model.sh
+	docker compose -f examples/07_music_ripple/compose.yaml up
 
 clean:
 	rm -rf build

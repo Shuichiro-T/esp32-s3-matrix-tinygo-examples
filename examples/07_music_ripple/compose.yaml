@@ -1,0 +1,17 @@
+# 07_music_ripple のブラウザ側ページ（web/）を http://localhost:8080 で配信するだけのコンテナ。
+# ビート検出のモデル（web/models/）はホストで用意する（make model）。
+#
+#   make docker-serve          （リポジトリのルートで。モデルがなければ先に変換する）
+#   docker compose up          （このディレクトリで）
+services:
+  web:
+    image: python:3.12-alpine
+    command: python -m http.server 8080 --bind 0.0.0.0 -d /web
+    environment:
+      PYTHONUNBUFFERED: "1"
+    ports:
+      # Web Bluetooth と画面共有はセキュアコンテキストが必要なので、localhost で開く
+      - "127.0.0.1:8080:8080"
+    volumes:
+      # ホストのファイルをそのまま配信する（編集してリロードすれば反映される）
+      - ./web:/web:ro
